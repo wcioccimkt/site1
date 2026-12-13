@@ -51,7 +51,7 @@ async function saveImoveis(env, list) {
 }
 
 function publicImovel(im) {
-  return { ...im, fotos: (im.fotos || []).map((_, i) => `/api/foto/${im.id}/${i}`) };
+  return { ...im, fotos: (im.fotos || []).map((_, i) => `/api/foto/${im.id}/${i}?v=${im.fotosVersao || 0}`) };
 }
 
 // Reordena/grava as fotos conforme fotosOrdem ([{existente:i}|{nova:j}]); a primeira é a principal.
@@ -245,7 +245,7 @@ export async function handleApi(env, req, url) {
     const codigoDigitado = String(body.codigo || '').trim().toUpperCase();
     if (codigoDigitado && !/^[A-Z]{2}\d{4}$/.test(codigoDigitado)) return json({ error: 'O código deve ter 2 letras e 4 números, ex.: AB1234.' }, 400);
     if (codigoDigitado && list.some((i) => i.id !== atual.id && i.codigo === codigoDigitado)) return json({ error: `O código ${codigoDigitado} já está em uso em outro imóvel.` }, 400);
-    list[idx] = { ...atual, ...fields, codigo: codigoDigitado || atual.codigo, fotos };
+    list[idx] = { ...atual, ...fields, codigo: codigoDigitado || atual.codigo, fotos, fotosVersao: regravadas ? Date.now() : (atual.fotosVersao || 0) };
     await saveImoveis(env, list);
     return json({ ok: true, imovel: publicImovel(list[idx]) });
   }
