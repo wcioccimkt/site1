@@ -3,10 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/global.css';
 ---
 
-<BaseLayout title="Imóvel | Litoral Home Imóveis — CRECI 000000">
+<BaseLayout title="Imóvel | Litoral Home Imóveis — CRECI 123.857-F">
   <header>
     <div class="wrap nav">
-      <a class="brand" href="/"><span class="mark">⌂</span> Litoral Home <small style="color:var(--muted);font-weight:600">CRECI 000000</small></a>
+      <a class="brand" href="/"><span class="mark">⌂</span> Litoral Home <small style="color:var(--muted);font-weight:600">CRECI 123.857-F</small></a>
       <nav class="links" aria-label="Navegação principal">
         <a href="/#imoveis">Imóveis</a>
         <a href="/admin/">Área do corretor</a>
@@ -25,7 +25,7 @@ import '../../styles/global.css';
   </main>
   <footer>
     <div class="wrap footer-grid">
-      <span><strong>Litoral Home</strong> — Corretor de imóveis · CRECI 000000</span>
+      <span><strong>Litoral Home</strong> — Corretor de imóveis · CRECI 123.857-F</span>
       <span><a href="/admin/">Área do corretor</a></span>
     </div>
   </footer>
@@ -56,7 +56,7 @@ import '../../styles/global.css';
             <p>${im.area ? '📐 ' + im.area + ' m²<br/>' : ''}${im.dormitorios ? '🛏️ ' + im.dormitorios + ' dormitório(s)<br/>' : ''}${im.suites ? '🛏️ ' + im.suites + ' suíte(s)<br/>' : ''}${im.banheiros ? '🚿 ' + im.banheiros + ' banheiro(s)<br/>' : ''}${im.vagas ? '🚗 ' + im.vagas + ' vaga(s)' : ''}</p>
             <p style="white-space:pre-line">${im.descricao || ''}</p>
             <p style="margin-top:1.4rem"><a class="btn btn-gold" href="${wa}" target="_blank" rel="noopener">Tenho interesse — WhatsApp</a></p>
-            <p style="color:var(--muted);font-size:.9rem">Litoral Home · CRECI 000000</p>
+            <p style="color:var(--muted);font-size:.9rem">Litoral Home · CRECI 123.857-F</p>
           </div>
         </div>`;
       document.querySelectorAll('.thumbs img').forEach((t) => t.addEventListener('click', () => {

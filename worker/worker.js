@@ -1,4 +1,4 @@
-// Worker do site de imóveis — Litoral Home (CRECI 000000)
+// Worker do site de imóveis — Litoral Home (CRECI 123.857-F)
 // Serve os arquivos estáticos (embutidos no deploy) e a API de imóveis.
 // Dados no KV (binding IMOVEIS_KV): lista de imóveis, fotos e senha do admin.
 
@@ -116,7 +116,7 @@ ${fotos}
         <PostalCode>${xmlEsc(String(im.cep || '').replace(/\D/g, ''))}</PostalCode>
       </Location>
       <ContactInfo>
-        <Name>Litoral Home - CRECI 000000</Name>
+        <Name>Litoral Home - CRECI 123.857-F</Name>
         <Email>${ADMIN_EMAIL}</Email>
         <Telephone>5513982138891</Telephone>
       </ContactInfo>
