@@ -118,7 +118,7 @@ ${fotos}
       <ContactInfo>
         <Name>Litoral Home - CRECI 000000</Name>
         <Email>${ADMIN_EMAIL}</Email>
-        <Telephone>5513991779237</Telephone>
+        <Telephone>5513982138891</Telephone>
       </ContactInfo>
       <Details>
         <PropertyType>${tipos[im.tipo] || 'Residential / Apartment'}</PropertyType>
@@ -143,7 +143,7 @@ ${fotos}
     <Email>${ADMIN_EMAIL}</Email>
     <ContactName>Litoral Home</ContactName>
     <PublishDate>${new Date().toISOString()}</PublishDate>
-    <Telephone>5513991779237</Telephone>
+    <Telephone>5513982138891</Telephone>
   </Header>
   <Listings>
 ${listings}
