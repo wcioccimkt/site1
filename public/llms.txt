@@ -1,0 +1,8 @@
+# Litoral Home Imóveis — CRECI 000000
+
+> Site de imóveis de Litoral Home, corretor de imóveis (CRECI 000000). Vitrine de imóveis à venda e para alugar, com busca por bairro, tipo, dormitórios e preço, e contato direto pelo WhatsApp.
+
+## Links
+
+- [Página principal](https://site1.clarinsantista.workers.dev/): busca e lista de imóveis
+- [WhatsApp](https://wa.me/5513991779237): contato direto com o corretor

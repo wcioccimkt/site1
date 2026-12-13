@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site1",
+  "compatibility_date": "2026-12-12",
+  "main": "worker/worker.js",
+  "kv_namespaces": [
+    {
+      "binding": "IMOVEIS_KV",
+      "id": "b3397e5557a0491aa1e35975fe07b6c0"
+    }
+  ]
+}

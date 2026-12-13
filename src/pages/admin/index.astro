@@ -1,0 +1,290 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/global.css';
+---
+
+<BaseLayout title="Área do corretor | Litoral Home Imóveis" noindex={true}>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/"><span class="mark">⌂</span> Litoral Home <small style="color:var(--muted);font-weight:600">CRECI 000000</small></a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="/#imoveis">Imóveis</a>
+        <a href="/admin/">Área do corretor</a>
+      </nav>
+      <a class="btn btn-gold" href="https://wa.me/5513991779237?text=Ol%C3%A1%2C%20Washington!%20Vi%20seu%20site%20de%20im%C3%B3veis%20e%20quero%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap" style="max-width:860px">
+        <p class="eyebrow">Área restrita</p>
+        <h1 style="font-size:clamp(2rem,5vw,3rem)">Área do corretor</h1>
+        <div id="msg"></div>
+
+        <div id="auth" class="card" style="display:none">
+          <h3 id="auth-title">Entrar</h3>
+          <p id="auth-text">Use seu e-mail e senha para cadastrar imóveis.</p>
+          <form id="auth-form" class="form-grid">
+            <label class="full">E-mail<input type="email" id="email" value="washingtonciocci@gmail.com" required /></label>
+            <label class="full">Senha<input type="password" id="password" required minlength="6" autocomplete="current-password" /></label>
+            <div class="full"><button class="btn btn-gold" type="submit" id="auth-btn">Entrar</button></div>
+          </form>
+        </div>
+
+        <div id="painel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+            <h2 class="title">Meus imóveis</h2>
+            <button class="btn btn-ghost btn-small" id="sair">Sair</button>
+          </div>
+          <div id="lista-admin"></div>
+
+          <h2 class="title" style="margin-top:2.5rem">Portais (ZAP, VivaReal e OLX)</h2>
+          <div class="card">
+            <p style="color:var(--muted)">Marque <strong>“Publicar nos portais: Sim”</strong> no cadastro de cada imóvel. Quando contratar um plano no Canal Pro (Grupo OLX), cole este link de integração no painel do portal, em Configurações da conta › Integração de anúncios:</p>
+            <p style="word-break:break-all"><strong id="feed-url"></strong></p>
+            <button class="btn btn-ghost btn-small" type="button" id="copiar-feed">Copiar link do feed</button>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:1rem">Para o portal aceitar, cada imóvel precisa de: CEP, descrição com pelo menos 50 caracteres e no mínimo 5 fotos. O portal lê o feed de tempos em tempos e atualiza os anúncios sozinho.</p>
+          </div>
+
+          <h2 class="title" id="form-title" style="margin-top:2.5rem">Cadastrar imóvel</h2>
+          <form id="imovel-form" class="card">
+            <div class="form-grid">
+              <label class="full">Título do anúncio *<input id="titulo" required placeholder="Ex.: Apartamento 2 dormitórios no Gonzaga" /></label>
+              <label>Finalidade
+                <select id="finalidade"><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select>
+              </label>
+              <label>Tipo
+                <select id="tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Comercial</option><option>Cobertura</option><option>Kitnet/Studio</option></select>
+              </label>
+              <label>Código do imóvel<input id="codigo" maxlength="6" style="text-transform:uppercase" placeholder="Ex.: AB1234" /></label>
+              <label>Bairro<input id="bairro" placeholder="Ex.: Gonzaga" /></label>
+              <label>Cidade<input id="cidade" value="Santos/SP" /></label>
+              <label>Preço (R$) *<input id="preco" type="number" min="0" step="any" required placeholder="500000" /></label>
+              <label>Área (m²)<input id="area" type="number" min="0" step="any" /></label>
+              <label>Dormitórios<input id="dormitorios" type="number" min="0" /></label>
+              <label>Suítes<input id="suites" type="number" min="0" /></label>
+              <label>Banheiros<input id="banheiros" type="number" min="0" /></label>
+              <label>Vagas<input id="vagas" type="number" min="0" /></label>
+              <label>Condomínio (R$/mês)<input id="condominio" type="number" min="0" step="any" /></label>
+              <label>IPTU (R$)<input id="iptu" type="number" min="0" step="any" /></label>
+              <label>Publicado?
+                <select id="ativo"><option value="true">Sim, visível no site</option><option value="false">Não, oculto</option></select>
+              </label>
+              <label>CEP (para os portais)<input id="cep" inputmode="numeric" placeholder="Ex.: 11060-000" /></label>
+              <label>Endereço (rua e número)<input id="endereco" placeholder="Ex.: Av. Ana Costa, 100" /></label>
+              <label>Publicar nos portais?
+                <select id="portais"><option value="false">Não, só no meu site</option><option value="true">Sim, enviar aos portais</option></select>
+              </label>
+              <label class="full">Descrição<textarea id="descricao" rows="5" placeholder="Descreva o imóvel: cômodos, diferenciais, localização..."></textarea></label>
+              <label class="full">Fotos do imóvel (upload, até 20)
+                <input type="file" id="fotos" accept="image/*" multiple />
+              </label>
+              <div class="full preview" id="preview"></div>
+              <div class="full" style="display:flex;gap:.8rem;flex-wrap:wrap">
+                <button class="btn btn-gold" type="submit" id="salvar">Salvar imóvel</button>
+                <button class="btn btn-ghost" type="button" id="cancelar" style="display:none">Cancelar edição</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <span><strong>Litoral Home</strong> — Corretor de imóveis · CRECI 000000</span>
+      <span><a href="/admin/">Área do corretor</a></span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    let token = localStorage.getItem('imoveis-token') || '';
+    let editandoId = null;
+    let fotosOrdem = []; // [{src, existente}] ou [{src, nova}] — a primeira é a foto principal
+
+    function renderPreview() {
+      $('preview').innerHTML = fotosOrdem.map((f, i) => `
+        <div style="position:relative;width:120px">
+          <img src="${f.src}" alt="Foto ${i + 1}" style="width:120px;height:90px;object-fit:cover;border-radius:10px;${i === 0 ? 'outline:3px solid var(--gold,#c9a227)' : ''}" />
+          ${i === 0
+            ? '<span style="position:absolute;top:4px;left:4px;background:var(--gold,#c9a227);color:#111;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:999px">★ Principal</span>'
+            : `<button type="button" data-principal="${i}" style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;border:0;font-size:.7rem;padding:3px 8px;border-radius:999px;cursor:pointer">Tornar principal</button>`}
+          <button type="button" data-remover-foto="${i}" title="Remover foto" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);color:#fff;border:0;width:22px;height:22px;border-radius:50%;cursor:pointer">×</button>
+        </div>`).join('')
+        + (fotosOrdem.length ? '<p style="width:100%;color:var(--muted);font-size:.85rem">A foto ★ Principal é a que aparece na vitrine. Toque em “Tornar principal” em outra foto para trocar.</p>' : '');
+      document.querySelectorAll('[data-principal]').forEach((b) => b.addEventListener('click', () => {
+        const i = Number(b.dataset.principal);
+        fotosOrdem.unshift(fotosOrdem.splice(i, 1)[0]);
+        renderPreview();
+      }));
+      document.querySelectorAll('[data-remover-foto]').forEach((b) => b.addEventListener('click', () => {
+        fotosOrdem.splice(Number(b.dataset.removerFoto), 1);
+        renderPreview();
+      }));
+    }
+
+    function msg(texto, ok) {
+      $('msg').innerHTML = texto ? `<div class="msg ${ok ? 'ok' : 'err'}">${texto}</div>` : '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function api(path, opts = {}) {
+      const r = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Erro inesperado.');
+      return d;
+    }
+
+    async function init() {
+      const status = await fetch('/api/status').then((r) => r.json());
+      if (!status.hasPassword) {
+        $('auth-title').textContent = 'Crie sua senha';
+        $('auth-text').textContent = 'Primeiro acesso: defina a senha da área do corretor (mínimo 6 caracteres). Guarde bem, ela será pedida nos próximos acessos.';
+        $('auth-btn').textContent = 'Criar senha e entrar';
+        $('auth').style.display = 'block';
+        $('auth-form').dataset.mode = 'setup';
+        return;
+      }
+      if (token) {
+        try { await carregar(); $('painel').style.display = 'block'; return; }
+        catch { token = ''; localStorage.removeItem('imoveis-token'); }
+      }
+      $('auth').style.display = 'block';
+      $('auth-form').dataset.mode = 'login';
+    }
+
+    $('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const mode = e.target.dataset.mode;
+      try {
+        const d = await api(mode === 'setup' ? '/api/setup' : '/api/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value }),
+        });
+        token = d.token;
+        localStorage.setItem('imoveis-token', token);
+        $('auth').style.display = 'none';
+        $('painel').style.display = 'block';
+        msg(mode === 'setup' ? 'Senha criada! Bem-vindo à área do corretor.' : 'Login feito. Bem-vindo!', true);
+        await carregar();
+      } catch (err) { msg(err.message); }
+    });
+
+    $('sair').addEventListener('click', () => {
+      token = ''; localStorage.removeItem('imoveis-token'); location.reload();
+    });
+
+    async function carregar() {
+      const d = await api('/api/imoveis?all=1');
+      const lista = d.imoveis || [];
+      $('lista-admin').innerHTML = lista.length ? lista.map((im) => `
+        <div class="admin-item">
+          <div>
+            <strong>${im.titulo}</strong>${im.codigo ? ' · Código: <strong>' + im.codigo + '</strong>' : ''}<br/>
+            <span style="color:var(--muted)">${im.bairro || ''} · ${fmt(im.preco)}${im.finalidade === 'aluguel' ? '/mês' : ''} · ${im.ativo === false ? 'oculto' : 'publicado'}</span>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <a class="btn btn-ghost btn-small" href="/imovel/?id=${im.id}" target="_blank">Ver</a>
+            <button class="btn btn-ghost btn-small" data-editar="${im.id}">Editar</button>
+            <button class="btn btn-danger btn-small" data-excluir="${im.id}">Excluir</button>
+          </div>
+        </div>`).join('')
+        : '<p style="color:var(--muted)">Nenhum imóvel cadastrado ainda. Cadastre o primeiro abaixo.</p>';
+      window._imoveis = lista;
+      document.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => editar(b.dataset.editar)));
+      document.querySelectorAll('[data-excluir]').forEach((b) => b.addEventListener('click', () => excluir(b.dataset.excluir)));
+    }
+
+    function editar(id) {
+      const im = (window._imoveis || []).find((i) => i.id === id);
+      if (!im) return;
+      editandoId = id;
+      for (const campo of ['titulo','codigo','finalidade','tipo','bairro','cidade','cep','endereco','preco','area','dormitorios','suites','banheiros','vagas','condominio','iptu','descricao']) {
+        $(campo).value = im[campo] ?? '';
+      }
+      $('ativo').value = String(im.ativo !== false);
+      $('portais').value = String(im.portais === true);
+      fotosOrdem = (im.fotos || []).map((f, i) => ({ src: f, existente: i }));
+      renderPreview();
+      $('form-title').textContent = 'Editar imóvel';
+      $('cancelar').style.display = 'inline-block';
+      $('imovel-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function excluir(id) {
+      if (!confirm('Excluir este imóvel definitivamente?')) return;
+      try { await api('/api/imoveis/' + id, { method: 'DELETE' }); msg('Imóvel excluído.', true); await carregar(); }
+      catch (err) { msg(err.message); }
+    }
+
+    $('cancelar').addEventListener('click', () => {
+      editandoId = null; fotosOrdem = [];
+      $('imovel-form').reset(); $('cidade').value = 'Santos/SP'; $('preview').innerHTML = '';
+      $('form-title').textContent = 'Cadastrar imóvel'; $('cancelar').style.display = 'none';
+    });
+
+    function redimensionar(file) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 1200;
+          const escala = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * escala);
+          canvas.height = Math.round(img.height * escala);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    $('fotos').addEventListener('change', async (e) => {
+      const files = [...e.target.files].slice(0, Math.max(0, 20 - fotosOrdem.length));
+      for (const f of files) { const d = await redimensionar(f); fotosOrdem.push({ src: d, nova: d }); }
+      e.target.value = '';
+      renderPreview();
+    });
+
+    $('imovel-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('salvar').disabled = true; $('salvar').textContent = 'Salvando...';
+      const dados = {};
+      for (const campo of ['titulo','codigo','finalidade','tipo','bairro','cidade','descricao']) dados[campo] = $(campo).value.trim();
+      for (const campo of ['preco','area','dormitorios','suites','banheiros','vagas','condominio','iptu']) {
+        dados[campo] = $(campo).value === '' ? null : Number($(campo).value);
+      }
+      dados.ativo = $('ativo').value === 'true';
+      dados.portais = $('portais').value === 'true';
+      if (dados.portais) {
+        const faltando = [];
+        if (!dados.cep) faltando.push('CEP');
+        if ((dados.descricao || '').length < 50) faltando.push('descrição com pelo menos 50 caracteres');
+        if (fotosOrdem.length < 5) faltando.push('no mínimo 5 fotos');
+        if (faltando.length) { msg('Para publicar nos portais, complete: ' + faltando.join(', ') + '.'); $('salvar').disabled = false; $('salvar').textContent = 'Salvar imóvel'; return; }
+      }
+      dados.fotosData = fotosOrdem.filter((f) => f.nova).map((f) => f.nova);
+      let novaIdx = 0;
+      dados.fotosOrdem = fotosOrdem.map((f) => (f.nova ? { nova: novaIdx++ } : { existente: f.existente }));
+      try {
+        if (editandoId) await api('/api/imoveis/' + editandoId, { method: 'PUT', body: JSON.stringify(dados) });
+        else await api('/api/imoveis', { method: 'POST', body: JSON.stringify(dados) });
+        msg('Imóvel salvo com sucesso!', true);
+        $('cancelar').click();
+        await carregar();
+      } catch (err) { msg(err.message); }
+      $('salvar').disabled = false; $('salvar').textContent = 'Salvar imóvel';
+    });
+
+    $('feed-url').textContent = location.origin + '/api/feed/vrsync.xml';
+    $('copiar-feed').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('feed-url').textContent); msg('Link do feed copiado!', true); }
+      catch { msg('Não consegui copiar automaticamente. Selecione o link e copie manualmente.'); }
+    });
+
+    init();
+  </script>
+</BaseLayout>

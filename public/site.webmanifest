@@ -1,0 +1,16 @@
+{
+  "name": "Litoral Home Imóveis — CRECI 000000",
+  "short_name": "W. Ciocci Imóveis",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071a1c",
+  "theme_color": "#071a1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

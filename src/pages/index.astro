@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/"><span class="mark">⌂</span> Litoral Home <small style="color:var(--muted);font-weight:600">CRECI 000000</small></a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="/#imoveis">Imóveis</a>
+        <a href="/admin/">Área do corretor</a>
+      </nav>
+      <a class="btn btn-gold" href="https://wa.me/5513991779237?text=Ol%C3%A1%2C%20Washington!%20Vi%20seu%20site%20de%20im%C3%B3veis%20e%20quero%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap" style="padding:2.6rem 0 1rem">
+      <p class="eyebrow">Imóveis selecionados para você</p>
+      <h1>Encontre seu <span class="gold">próximo imóvel</span></h1>
+      <p class="lead">As melhores opções do mercado. Imóveis prontos e lançamentos. Fale comigo pelo WhatsApp.</p>
+      <div class="carrossel" id="carrossel" style="margin-top:1.8rem">
+        <div class="trilho">
+          <div class="slide"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=80" alt="Apartamento moderno" /><div class="legenda">Apartamentos modernos e bem localizados</div></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80" alt="Casa ampla" /><div class="legenda">Casas amplas para toda a família</div></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80" alt="Imóvel de alto padrão" /><div class="legenda">Imóveis de alto padrão</div></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80" alt="Sala aconchegante" /><div class="legenda">Seu novo lar espera por você</div></div>
+        </div>
+        <button class="seta ant" aria-label="Anterior">‹</button>
+        <button class="seta prox" aria-label="Próxima">›</button>
+        <div class="pontos"></div>
+      </div>
+    </div>
+    <script>
+      const c = document.getElementById('carrossel');
+      const trilho = c.querySelector('.trilho');
+      const slides = c.querySelectorAll('.slide');
+      const pontos = c.querySelector('.pontos');
+      let i = 0, timer;
+      slides.forEach((_, n) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Imagem ' + (n + 1)); b.onclick = () => { ir(n); reiniciar(); }; pontos.appendChild(b); });
+      function ir(n) { i = (n + slides.length) % slides.length; trilho.style.transform = 'translateX(-' + i * 100 + '%)'; pontos.querySelectorAll('button').forEach((b, n) => b.classList.toggle('ativo', n === i)); }
+      function reiniciar() { clearInterval(timer); timer = setInterval(() => ir(i + 1), 5000); }
+      c.querySelector('.ant').onclick = () => { ir(i - 1); reiniciar(); };
+      c.querySelector('.prox').onclick = () => { ir(i + 1); reiniciar(); };
+      ir(0); reiniciar();
+    </script>
+
+    <section id="imoveis" style="padding-top:1.5rem">
+      <div class="wrap">
+        <form class="filters" id="filtros">
+          <label>Buscar<input type="search" id="f-busca" placeholder="Bairro, rua, título..." /></label>
+          <label>Finalidade
+            <select id="f-finalidade"><option value="">Comprar ou alugar</option><option value="venda">Comprar</option><option value="aluguel">Alugar</option></select>
+          </label>
+          <label>Tipo
+            <select id="f-tipo"><option value="">Todos</option><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Comercial</option><option>Cobertura</option><option>Kitnet/Studio</option></select>
+          </label>
+          <label>Dormitórios
+            <select id="f-dorm"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+          </label>
+          <label>Preço até
+            <select id="f-preco"><option value="">Sem limite</option><option value="300000">R$ 300 mil</option><option value="500000">R$ 500 mil</option><option value="800000">R$ 800 mil</option><option value="1200000">R$ 1,2 milhão</option><option value="2000000">R$ 2 milhões</option></select>
+          </label>
+        </form>
+        <p id="resultado" class="lead" style="font-size:1rem"></p>
+        <div class="grid" id="lista"></div>
+        <div id="vazio" class="card" style="display:none;text-align:center">
+          <h3>Nenhum imóvel encontrado</h3>
+          <p>Ajuste os filtros ou fale comigo no WhatsApp — posso ter o imóvel que você procura.</p>
+          <p style="margin-top:1rem"><a class="btn btn-gold" href="https://wa.me/5513991779237?text=Ol%C3%A1%2C%20Washington!%20Procuro%20um%20im%C3%B3vel." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <span><strong>Litoral Home</strong> — Corretor de imóveis · CRECI 000000</span>
+      <span><a href="/admin/">Área do corretor</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5513991779237" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+  <script is:inline>
+    const fmt = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    let imoveis = [];
+    function render() {
+      const busca = document.getElementById('f-busca').value.toLowerCase();
+      const fin = document.getElementById('f-finalidade').value;
+      const tipo = document.getElementById('f-tipo').value;
+      const dorm = Number(document.getElementById('f-dorm').value || 0);
+      const preco = Number(document.getElementById('f-preco').value || 0);
+      const filtrados = imoveis.filter((im) =>
+        (!busca || (im.titulo + ' ' + im.bairro + ' ' + im.cidade + ' ' + (im.codigo || '')).toLowerCase().includes(busca)) &&
+        (!fin || im.finalidade === fin) &&
+        (!tipo || im.tipo === tipo) &&
+        (!dorm || Number(im.dormitorios || 0) >= dorm) &&
+        (!preco || Number(im.preco || 0) <= preco)
+      );
+      document.getElementById('resultado').textContent = filtrados.length + (filtrados.length === 1 ? ' imóvel encontrado' : ' imóveis encontrados');
+      document.getElementById('vazio').style.display = filtrados.length ? 'none' : 'block';
+      document.getElementById('lista').innerHTML = filtrados.map((im) => `
+        <a class="imovel-card" href="/imovel/?id=${im.id}">
+          <div class="foto">${im.fotos && im.fotos.length ? `<img src="${im.fotos[0]}" alt="${im.titulo}" loading="lazy" />` : '🏠'}</div>
+          <div class="info">
+            <span class="tag">${im.finalidade === 'aluguel' ? 'Aluguel' : 'Venda'}</span>
+            <h3>${im.titulo}</h3>${im.codigo ? `<div class="meta" style="font-weight:700">Código: ${im.codigo}</div>` : ''}
+            <div class="meta">${im.bairro || ''}${im.cidade ? ' · ' + im.cidade : ''}</div>
+            <div class="meta">${im.area ? im.area + ' m² · ' : ''}${im.dormitorios ? im.dormitorios + ' dorm. · ' : ''}${im.suites ? im.suites + ' suíte(s) · ' : ''}${im.vagas ? im.vagas + ' vaga(s)' : ''}</div>
+            <div class="preco">${fmt(im.preco)}${im.finalidade === 'aluguel' ? '/mês' : ''}</div>
+          </div>
+        </a>`).join('');
+    }
+    document.getElementById('filtros').addEventListener('input', render);
+    fetch('/api/imoveis').then((r) => r.json()).then((d) => { imoveis = d.imoveis || []; render(); })
+      .catch(() => { document.getElementById('resultado').textContent = 'Não foi possível carregar os imóveis agora.'; });
+  </script>
+</BaseLayout>

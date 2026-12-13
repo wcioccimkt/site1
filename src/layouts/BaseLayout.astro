@@ -1,0 +1,55 @@
+---
+const {
+  title = 'Litoral Home Imóveis — CRECI 000000 | Imóveis à venda e para alugar',
+  description = 'Imóveis à venda e para alugar com Litoral Home, corretor de imóveis CRECI 000000. Busque por bairro, tipo, dormitórios e preço e fale direto pelo WhatsApp.',
+  path = '/',
+  noindex = false,
+} = Astro.props;
+const site = Astro.site ?? new URL('https://site1.clarinsantista.workers.dev');
+const canonical = new URL(path, site).href;
+const ogImage = new URL('/og-image.svg', site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'RealEstateAgent',
+      '@id': `${site.href}#corretor`,
+      name: 'Litoral Home',
+      description: 'Corretor de imóveis — CRECI 000000',
+      url: canonical,
+      telephone: '+55 13 99177-9237',
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+    },
+    { '@type': 'WebSite', name: 'Litoral Home Imóveis', url: site.href, inLanguage: 'pt-BR' },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#071a1c" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Litoral Home Imóveis" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

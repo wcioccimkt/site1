@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "name": "site1-litoral-home",
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "deploy:cloudflare": "astro build && wrangler deploy",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

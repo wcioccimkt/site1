@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/global.css';
+---
+
+<BaseLayout title="Imóvel | Litoral Home Imóveis — CRECI 000000">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/"><span class="mark">⌂</span> Litoral Home <small style="color:var(--muted);font-weight:600">CRECI 000000</small></a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="/#imoveis">Imóveis</a>
+        <a href="/admin/">Área do corretor</a>
+      </nav>
+      <a class="btn btn-gold" href="https://wa.me/5513991779237?text=Ol%C3%A1%2C%20Washington!%20Vi%20seu%20site%20de%20im%C3%B3veis%20e%20quero%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <p><a href="/">← Voltar aos imóveis</a></p>
+        <div id="conteudo"><p class="lead">Carregando imóvel...</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <span><strong>Litoral Home</strong> — Corretor de imóveis · CRECI 000000</span>
+      <span><a href="/admin/">Área do corretor</a></span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    const fmt = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const id = new URLSearchParams(location.search).get('id');
+    fetch('/api/imoveis/' + id).then((r) => r.json()).then((d) => {
+      const im = d.imovel;
+      if (!im) { document.getElementById('conteudo').innerHTML = '<p class="lead">Imóvel não encontrado.</p>'; return; }
+      document.title = im.titulo + ' | Litoral Home Imóveis';
+      const fotos = im.fotos && im.fotos.length ? im.fotos : [];
+      const wa = 'https://wa.me/5513991779237?text=' + encodeURIComponent('Olá, Washington! Tenho interesse no imóvel ' + (im.codigo ? im.codigo + ' — ' : '') + im.titulo + ' (' + fmt(im.preco) + '). Pode me passar mais informações?');
+      document.getElementById('conteudo').innerHTML = `
+        <p class="eyebrow">${im.finalidade === 'aluguel' ? 'Para alugar' : 'À venda'} · ${im.tipo || ''}</p>
+        <h1 style="font-size:clamp(2rem,5vw,3.2rem)">${im.titulo}</h1>
+        <p class="lead">${im.bairro || ''}${im.cidade ? ' · ' + im.cidade : ''}${im.codigo ? ' · Código: <strong>' + im.codigo + '</strong>' : ''}</p>
+        <div class="grid2" style="align-items:start">
+          <div class="gallery">
+            ${fotos.length ? `<img class="main" id="foto-main" src="${fotos[0]}" alt="${im.titulo}" />
+            <div class="thumbs">${fotos.map((f, i) => `<img src="${f}" data-src="${f}" class="${i === 0 ? 'active' : ''}" alt="Foto ${i + 1}" />`).join('')}</div>`
+            : '<div class="card" style="text-align:center;font-size:4rem">🏠</div>'}
+          </div>
+          <div class="card">
+            <div class="preco" style="font-size:2rem;font-weight:900;color:var(--gold2)">${fmt(im.preco)}${im.finalidade === 'aluguel' ? '/mês' : ''}</div>
+            ${im.condominio ? `<p>Condomínio: ${fmt(im.condominio)}/mês</p>` : ''}
+            ${im.iptu ? `<p>IPTU: ${fmt(im.iptu)}</p>` : ''}
+            <p>${im.area ? '📐 ' + im.area + ' m²<br/>' : ''}${im.dormitorios ? '🛏️ ' + im.dormitorios + ' dormitório(s)<br/>' : ''}${im.suites ? '🛏️ ' + im.suites + ' suíte(s)<br/>' : ''}${im.banheiros ? '🚿 ' + im.banheiros + ' banheiro(s)<br/>' : ''}${im.vagas ? '🚗 ' + im.vagas + ' vaga(s)' : ''}</p>
+            <p style="white-space:pre-line">${im.descricao || ''}</p>
+            <p style="margin-top:1.4rem"><a class="btn btn-gold" href="${wa}" target="_blank" rel="noopener">Tenho interesse — WhatsApp</a></p>
+            <p style="color:var(--muted);font-size:.9rem">Litoral Home · CRECI 000000</p>
+          </div>
+        </div>`;
+      document.querySelectorAll('.thumbs img').forEach((t) => t.addEventListener('click', () => {
+        document.getElementById('foto-main').src = t.dataset.src;
+        document.querySelectorAll('.thumbs img').forEach((x) => x.classList.remove('active'));
+        t.classList.add('active');
+      }));
+    }).catch(() => { document.getElementById('conteudo').innerHTML = '<p class="lead">Não foi possível carregar o imóvel.</p>'; });
+  </script>
+</BaseLayout>
