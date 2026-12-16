@@ -1,8 +1,8 @@
-// Worker do site de imóveis — Litoral Home (CRECI 123.857-F)
+// Worker do site de imóveis — Litoral Home (CNPJ 66.587.343/0001-02 · CRECI 55.162-J)
 // Serve os arquivos estáticos (embutidos no deploy) e a API de imóveis.
 // Dados no KV (binding IMOVEIS_KV): lista de imóveis, fotos e senha do admin.
 
-const ADMIN_EMAIL = 'washingtonciocci@gmail.com';
+const ADMIN_EMAIL = 'emercalcada@gmail.com';
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -116,7 +116,7 @@ ${fotos}
         <PostalCode>${xmlEsc(String(im.cep || '').replace(/\D/g, ''))}</PostalCode>
       </Location>
       <ContactInfo>
-        <Name>Litoral Home - CRECI 123.857-F</Name>
+        <Name>Litoral Home - CNPJ 66.587.343/0001-02 · CRECI 55.162-J</Name>
         <Email>${ADMIN_EMAIL}</Email>
         <Telephone>5513982138891</Telephone>
       </ContactInfo>
